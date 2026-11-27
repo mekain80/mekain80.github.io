@@ -20,7 +20,7 @@
     print-color-adjust: exact;
   }
 
-  .site-header, .skip { display: none; }
+  .site-header, .skip, .site-footer { display: none; }
   a[download] { display: none !important; }
 
   .container {
@@ -48,18 +48,24 @@
   .profile-photo { width: 24mm; }
   .hero h1 { margin: .2rem 0 0; font-size: 29pt; }
 
-  .profile-skills {
-    padding: .3rem 0 .4rem 4mm;
-    border-top: 0;
-    border-inline-start: 1px solid var(--rule);
-  }
-
-  .profile-skills h2, .project-index h2 { font-size: 16pt; }
-  .skill-row { grid-template-columns: 5rem minmax(0, 1fr); padding-block: .58rem; }
+  .profile-contact { padding: 3mm; }
+  .profile-contact .contact-list { gap: .25rem; }
+  .contact-list > div { grid-template-columns: 4.1rem minmax(0, 1fr); }
+  .contact-list dd { font-size: 9pt; }
   .lede { font-size: 11.5pt; }
   .profile-period { margin-inline-start: 0; }
 
-  .project-index { padding-top: 5mm; }
+  #skills { margin-bottom: 5mm; }
+  .stack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2mm;
+  }
+  .stack-group { padding: 2mm; gap: .35rem; break-inside: avoid; }
+  .stack-group h3 { font-size: 10pt; }
+  .tech-list { gap: .25rem; }
+  .tech-list li { padding: .05rem .35rem; font-size: 8pt; }
+
+  .project-index .section-head { margin-bottom: 2mm; }
   .project-index-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 3mm;
@@ -222,7 +228,12 @@
   .supplemental-list { display: block; }
   .supplemental-group + .supplemental-group { margin-top: 3mm; }
   #boss-toss-launch { break-before: page; margin-top: 0; }
-  .supplemental-group h3 { margin-bottom: 1.5mm; font-size: 13pt; }
+  .supplemental-group h4 { margin-bottom: 1.5mm; font-size: 13pt; }
+  .work-project { display: block; }
+  .work-project + .work-project {
+    margin-top: 4mm;
+    padding-top: 3mm;
+  }
   .supplemental-items { display: block; }
   .supplemental-items > details + details { margin-top: 1.5mm; }
   .note-entry > summary { display: block; padding: .3rem .65rem; }
@@ -238,11 +249,18 @@
   .project-brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-brief { padding: 3mm; }
 
-  .site-footer {
-    padding-block: 3mm 0;
-    margin-block-start: 3mm;
+  #education, #contact { margin-top: 6mm; }
+  .education-list > div { padding-block: .4rem; break-inside: avoid; }
+  .contact-panel {
+    padding: 3mm;
+    border-color: var(--rule);
+    background: var(--canvas);
+    color: var(--ink);
     break-inside: avoid;
   }
-
-  .footer-inner { min-height: 0; }
+  .contact-panel h2 { color: var(--ink); }
+  .contact-panel a { color: var(--blue); }
+  .contact-email, .contact-actions a { min-height: 0; }
+  .contact-email { font-size: 13pt; }
+  .contact-actions a { padding: .15rem .4rem; border-color: var(--rule); }
 }
