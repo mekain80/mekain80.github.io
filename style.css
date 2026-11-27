@@ -117,22 +117,22 @@ main [id] { scroll-margin-top: 1.4rem; }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  grid-template-areas: "copy image" "scope image";
-  align-content: center;
-  align-items: center;
-  column-gap: clamp(2rem, 5.2vw, 4.4rem);
-  row-gap: 1.65rem;
-  padding-block: clamp(2.8rem, 6.2vw, 5.5rem);
+  gap: clamp(1.6rem, 3.8vw, 2.85rem);
+  padding-block: clamp(1.9rem, 4.8vw, 4rem) clamp(2rem, 4.8vw, 4rem);
 }
 
-.hero-copy { grid-area: copy; align-self: end; }
-.hero-scope { grid-area: scope; align-self: start; }
-.hero-figure { grid-area: image; }
+.profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem clamp(1.25rem, 4.2vw, 3rem);
+}
+
+.profile-intro .profile-actions { margin: 0; }
 
 .hero h1 {
-  margin: .25rem 0 .8rem;
-  font-size: clamp(2.65rem, 6vw, 4.45rem);
+  margin: .25rem 0 .65rem;
+  font-size: clamp(2.5rem, 5.6vw, 4.15rem);
   line-height: 1.08;
   letter-spacing: -.055em;
 }
@@ -143,12 +143,76 @@ main [id] { scroll-margin-top: 1.4rem; }
   font-size: clamp(1rem, 1.55vw, 1.125rem);
 }
 
-.hero-copy .lede { max-width: 34rem; }
+.hero-copy .lede { max-width: 39rem; }
 
-.hero-scope h2 {
-  margin-bottom: .55rem;
-  font-size: clamp(1.15rem, 2.45vw, 1.55rem);
+.profile-career {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .91rem;
 }
+
+.project-index {
+  display: grid;
+  gap: .8rem;
+  padding-top: clamp(1.15rem, 2.5vw, 1.65rem);
+  border-top: 1px solid var(--rule);
+}
+
+.project-index h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+
+.project-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.project-entry {
+  display: grid;
+  grid-template-columns: clamp(5.3rem, 11vw, 8.6rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 1.8vw, 1.1rem);
+  min-height: 100%;
+  padding: clamp(.7rem, 1.6vw, 1rem);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-entry:hover {
+  border-color: var(--blue);
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.project-entry:hover h3 {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: .3rem;
+  background: var(--tint);
+  object-fit: cover;
+}
+
+.project-entry-copy {
+  display: grid;
+  gap: .13rem;
+}
+
+.project-entry .eyebrow, .project-stack { font-size: .83rem; }
+.project-entry h3 { font-size: clamp(1.09rem, 2vw, 1.38rem); }
+.project-stack { color: var(--muted); }
+.project-description { margin-top: .2rem; font-size: .91rem; line-height: 1.45; }
+
 
 .scope-grid {
   display: grid;
@@ -336,31 +400,28 @@ main [id] { scroll-margin-top: 1.4rem; }
   transform: translateY(-50%);
 }
 
-.case-chart {
-  display: grid;
-  gap: .65rem;
-}
-
-.chart-row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: center;
-  gap: .6rem .9rem;
-}
-
-.chart-row dt {
-  min-width: 3.5rem;
+.measure-table {
+  width: 100%;
+  border-collapse: collapse;
   color: var(--ink);
-  font-size: .9rem;
-  font-weight: 750;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.chart-row dd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(4.7rem, max-content);
-  align-items: center;
-  gap: .55rem .75rem;
+.measure-table th, .measure-table td {
+  padding: .49rem .42rem;
+  border-bottom: 1px solid var(--rule);
 }
+
+.measure-table thead th { color: var(--muted); }
+.measure-table th:first-child { width: 43%; text-align: left; }
+.measure-table th:not(:first-child), .measure-table td { width: 28.5%; text-align: right; }
+.measure-table td { white-space: nowrap; }
+.measure-table td strong { color: var(--blue); }
+
+.story-step .measure-table { margin: .25rem 0 .7rem; }
+.measure-table .chart-track { margin-top: .35rem; }
+.project-description strong { color: var(--blue); white-space: nowrap; }
 
 .chart-track, .chart-bar {
   display: block;
@@ -375,13 +436,7 @@ main [id] { scroll-margin-top: 1.4rem; }
   background: #6689c9;
 }
 
-.chart-row:last-child .chart-bar { background: var(--blue); }
-
-.chart-row strong {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
+.measure-table td:last-child .chart-bar { background: var(--blue); }
 
 .case-story, .code-grid {
   display: grid;
@@ -516,11 +571,7 @@ main [id] { scroll-margin-top: 1.4rem; }
 .footer-inner p span { color: var(--muted); font-size: .91rem; }
 
 @media (max-width: 53rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "scope" "image";
-    row-gap: 1.15rem;
-  }
+  .profile-intro { grid-template-columns: minmax(0, 1fr); }
 
   .hero-figure, .cpp-figure { max-width: 44rem; }
   .flow-compare > div { grid-template-columns: minmax(0, 1fr); }
@@ -528,6 +579,7 @@ main [id] { scroll-margin-top: 1.4rem; }
 }
 
 @media (max-width: 50rem) {
+  .project-index-grid { grid-template-columns: minmax(0, 1fr); }
   .case-story { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -538,6 +590,18 @@ main [id] { scroll-margin-top: 1.4rem; }
 }
 
 @media (max-width: 35rem) {
+  .hero { gap: 1rem; padding-block: 1.4rem 1.7rem; }
+  .hero h1 { margin-bottom: .55rem; }
+  .profile-intro { gap: .75rem; }
+  .profile-career { line-height: 1.5; }
+  .profile-actions .button { padding-inline: .75rem; }
+  .project-index { gap: .65rem; padding-top: .9rem; }
+  .project-index-grid { gap: .65rem; }
+  .project-entry {
+    grid-template-columns: clamp(3.5rem, 18vw, 5rem) minmax(0, 1fr);
+    padding-block: .6rem;
+  }
+  .project-entry-copy { gap: .1rem; }
   .header-inner { padding-block: .25rem; }
   .header-inner nav a, .header-download { font-size: .88rem; }
   .header-inner nav { gap: .15rem .8rem; }
@@ -551,6 +615,4 @@ main [id] { scroll-margin-top: 1.4rem; }
     font-size: .83rem;
     transform: none;
   }
-  .chart-row { gap: .5rem; }
-  .chart-row dd { gap: .45rem; }
 }
