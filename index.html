@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>최수영 · 게임 서버 프로그래머</title>
-  <meta name="description" content="최수영의 게임 서버 포트폴리오. Boss Toss의 전투 입력과 방 상태, C++ Select MMO TCP Fighter의 패킷 처리와 세션 회수를 다룹니다.">
+  <meta name="description" content="최수영의 게임 서버 포트폴리오. Boss Toss와 C++ 서버 구현, 드래곤빌리지 컬렉션 라이브 클라이언트 개발 등 다섯 프로젝트를 소개합니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="data:,">
@@ -27,8 +27,8 @@
         <div class="hero-copy">
           <p class="eyebrow">게임 서버 프로그래머</p>
           <h1 id="main-title">최수영</h1>
-          <p class="lede">협동 액션 게임의 전투 입력과 방·스테이지 전환을 구현했습니다. 플레이 중 발생한 문제를 서버의 처리 순서까지 추적하고, 같은 조건으로 재현해 수정 결과를 확인합니다.</p>
-          <p class="profile-career">하이브로 · Dragon Village Collection 라이브 클라이언트 개발 · 2024.02–2025.04</p>
+          <p class="lede">협동 액션의 전투 입력과 방·스테이지 전환을 구현했습니다. 플레이 중 발생한 문제를 재현해 수정 전후를 확인합니다.</p>
+          <p class="profile-career">하이브로 · <a href="#dragon-village">Dragon Village Collection</a> 라이브 클라이언트 개발</p>
         </div>
         <nav class="actions profile-actions" aria-label="포트폴리오 자료">
           <a class="button primary" href="./assets/portfolio.pdf" download="최수영_게임서버_포트폴리오.pdf">PDF 다운로드</a>
@@ -40,7 +40,7 @@
       <section class="project-index" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">프로젝트</h2>
         <ul class="project-index-grid">
-          <li>
+          <li class="project-featured">
             <a class="project-entry" href="#boss-toss">
               <img class="project-thumb" src="./assets/boss-toss.webp" alt="" width="1052" height="592">
               <div class="project-entry-copy">
@@ -51,7 +51,7 @@
               </div>
             </a>
           </li>
-          <li>
+          <li class="project-featured">
             <a class="project-entry" href="#tcp-fighter">
               <img class="project-thumb" src="./assets/tcp-fighter.webp" alt="" width="641" height="482">
               <div class="project-entry-copy">
@@ -59,6 +59,36 @@
                 <h3>Select MMO TCP Fighter</h3>
                 <p class="project-stack">C++ · Windows 소켓 · select</p>
                 <p class="project-description">회수 시점을 분리해 접속 집중 시 입장 실패 해결</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-compact">
+            <a class="project-entry" href="#dragon-village">
+              <div class="project-entry-copy">
+                <p class="eyebrow">하이브로 · 라이브 클라이언트</p>
+                <h3>Dragon Village Collection</h3>
+                <p class="project-stack">Lua · Cocos-2D</p>
+                <p class="project-description">경매 입찰 정보 갱신, 이벤트·출석부·미니게임 개발</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-compact">
+            <a class="project-entry" href="#undead-slayer">
+              <div class="project-entry-copy">
+                <p class="eyebrow">3인 팀 · 팀장 겸 전투 개발</p>
+                <h3>Undead Slayer</h3>
+                <p class="project-stack">Unity · C#</p>
+                <p class="project-description">횡스크롤 액션의 이동·대시·공격 구현</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-compact">
+            <a class="project-entry" href="#medi-app">
+              <div class="project-entry-copy">
+                <p class="eyebrow">팀 프로젝트 · 팀장</p>
+                <h3>Medi App</h3>
+                <p class="project-stack">Android · 공공데이터 API</p>
+                <p class="project-description">응급 상황을 돕는 앱</p>
               </div>
             </a>
           </li>
@@ -415,6 +445,97 @@ FlushDisconnectedSessions();</code></pre>
               <a href="https://github.com/mekain80/StudyGameServer/blob/15612f31f6d00fd44c333626a15413b4d1044dec/Practice/MMOFighterServerChoi/MMOFighterServerChoi/PacketControl.cpp#L261-L355">종료·회수 코드</a>
               <a href="https://mekain80.tistory.com/317">재현과 수정 기록</a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="dragon-village" aria-labelledby="dragon-village-title">
+      <div class="container">
+        <div class="section-head career-overview">
+          <p class="eyebrow">하이브로 · 라이브 서비스</p>
+          <h2 id="dragon-village-title">Dragon Village Collection</h2>
+          <p class="lede">라이브 게임의 경매, 이벤트, 출석부와 미니게임 클라이언트 기능을 개발했습니다.</p>
+          <dl class="scope-grid">
+            <div><dt>기간</dt><dd>2024.02–2025.04</dd></div>
+            <div><dt>역할</dt><dd>클라이언트 프로그래머</dd></div>
+            <div><dt>담당</dt><dd>경매 입찰 정보 갱신, 콘텐츠 UI 구현과 운영 데이터 변경 대응</dd></div>
+            <div><dt>기술</dt><dd>Lua · Cocos-2D</dd></div>
+          </dl>
+          <div class="case-links">
+            <a href="https://play.google.com/store/apps/details?id=com.highbrow.games.dv">Google Play 게임 페이지</a>
+          </div>
+        </div>
+        <div class="case-stack">
+          <article class="case" id="event-minigame" aria-labelledby="event-minigame-title">
+            <header class="case-head">
+              <p class="eyebrow">이벤트 미니게임</p>
+              <h3 id="event-minigame-title">일일 초기화 뒤 다음 단계 포탈이 사라지는 문제를 수정했습니다</h3>
+            </header>
+            <figure class="case-visual">
+              <figcaption>배너에서 미니게임으로 들어올 때 참조하는 이벤트 데이터</figcaption>
+              <dl class="flow-compare">
+                <div>
+                  <dt>변경 전</dt>
+                  <dd>
+                    <ol class="flow">
+                      <li>일일 초기화</li>
+                      <li>배너에서 미니게임 진입</li>
+                      <li>이전 이벤트 객체 참조</li>
+                      <li><strong>다음 단계 포탈 누락</strong></li>
+                    </ol>
+                  </dd>
+                </div>
+                <div>
+                  <dt>변경 후</dt>
+                  <dd>
+                    <ol class="flow">
+                      <li>일일 초기화</li>
+                      <li>배너에서 미니게임 진입</li>
+                      <li><strong>최신 이벤트 데이터 참조</strong></li>
+                      <li>현재 상태로 UI 표시</li>
+                    </ol>
+                  </dd>
+                </div>
+              </dl>
+            </figure>
+            <div class="case-story">
+              <div class="story-step">
+                <h4>문제</h4>
+                <p>일일 초기화 뒤 일부 이용자에게 다음 단계로 가는 포탈 타일이 보이지 않았습니다. 배너가 초기화 전 이벤트 객체를 참조한 채 미니게임 화면을 그리는 경로를 찾았습니다.</p>
+              </div>
+              <div class="story-step">
+                <h4>해결</h4>
+                <p>배너가 열린 경로와 관계없이 미니게임 UI가 최신 이벤트 데이터를 읽도록 참조 위치를 변경했습니다.</p>
+              </div>
+              <div class="story-step">
+                <h4>결과</h4>
+                <p>미니게임에 진입하는 경로가 달라도 같은 이벤트 상태를 기준으로 다음 단계 UI를 표시하도록 바뀌었습니다.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="other-projects-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="other-projects-title">그 외 프로젝트</h2>
+        </div>
+        <div class="project-brief-grid">
+          <article class="project-brief" id="undead-slayer" aria-labelledby="undead-slayer-title">
+            <p class="eyebrow">3인 팀 · 팀장 겸 플레이어·전투 개발 · 2023.03–2023.06</p>
+            <h3 id="undead-slayer-title">Undead Slayer</h3>
+            <p>Unity와 C#으로 만든 2D 횡스크롤 액션입니다. 플레이어의 이동·2단 점프·대시·공격을 구현하고, 전투 애니메이션 전환을 수정했습니다.</p>
+            <div class="case-links">
+              <a href="https://www.youtube.com/watch?v=4PGcp-I_ooQ&amp;t=18s">플레이 영상</a>
+            </div>
+          </article>
+          <article class="project-brief" id="medi-app" aria-labelledby="medi-app-title">
+            <p class="eyebrow">팀 프로젝트 · 팀장 · 2022.09–2022.12</p>
+            <h3 id="medi-app-title">Medi App</h3>
+            <p>Android와 공공데이터 API를 활용한 응급 상황 지원 앱입니다.</p>
           </article>
         </div>
       </div>
