@@ -24,17 +24,42 @@
   <main id="main">
     <section class="container hero" id="profile" aria-labelledby="main-title">
       <div class="profile-intro">
-        <div class="hero-copy">
-          <p class="eyebrow">게임 서버 프로그래머</p>
-          <h1 id="main-title">최수영</h1>
-          <p class="lede">협동 액션의 전투 입력과 방·스테이지 전환을 구현했습니다. 플레이 중 발생한 문제를 재현해 수정 전후를 확인합니다.</p>
-          <p class="profile-career">하이브로 · <a href="#dragon-village">Dragon Village Collection</a> 라이브 클라이언트 개발</p>
+        <div class="profile-main">
+          <div class="profile-identity">
+            <img class="profile-photo" src="./assets/profile.png" alt="최수영 프로필 사진" width="360" height="360" fetchpriority="high">
+            <div class="hero-copy">
+              <p class="eyebrow">게임 서버 프로그래머</p>
+              <h1 id="main-title">최수영</h1>
+            </div>
+          </div>
+          <p class="profile-summary lede">협동 액션 게임의 전투 입력과 방·스테이지 전환을 구현했습니다.</p>
+          <p class="profile-career">
+            하이브로 · <a href="#dragon-village">Dragon Village Collection</a> 라이브 클라이언트 개발
+            <span class="profile-period">2024.02–2025.04</span>
+          </p>
+          <nav class="actions profile-actions" aria-label="포트폴리오 자료">
+            <a class="button primary" href="./assets/portfolio.pdf" download="최수영_게임서버_포트폴리오.pdf">PDF 다운로드</a>
+            <a class="button secondary" href="https://github.com/mekain80">GitHub</a>
+            <a class="button secondary" href="https://mekain80.tistory.com/">기술 블로그</a>
+          </nav>
         </div>
-        <nav class="actions profile-actions" aria-label="포트폴리오 자료">
-          <a class="button primary" href="./assets/portfolio.pdf" download="최수영_게임서버_포트폴리오.pdf">PDF 다운로드</a>
-          <a class="button secondary" href="https://github.com/mekain80">GitHub</a>
-          <a class="button secondary" href="https://mekain80.tistory.com/">기술 블로그</a>
-        </nav>
+        <section class="profile-skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">사용 기술</h2>
+          <dl class="skill-list">
+            <div class="skill-row">
+              <dt>게임 서버</dt>
+              <dd>C# · .NET 10 · MagicOnion · MemoryPack</dd>
+            </div>
+            <div class="skill-row">
+              <dt>네트워크</dt>
+              <dd>C++ · TCP/IP · WinSock · select · 링버퍼</dd>
+            </div>
+            <div class="skill-row">
+              <dt>클라이언트</dt>
+              <dd>Lua · Cocos-2D · Unity</dd>
+            </div>
+          </dl>
+        </section>
       </div>
 
       <section class="project-index" id="projects" aria-labelledby="projects-title">
