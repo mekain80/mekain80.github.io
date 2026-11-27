@@ -67,34 +67,37 @@
         <h2 id="projects-title">프로젝트</h2>
         <ul class="project-index-grid">
           <li class="project-featured">
-            <a class="project-entry" href="#boss-toss">
+            <a class="project-entry" href="#battle-input">
               <img class="project-thumb" src="./assets/boss-toss.webp" alt="" width="1052" height="592">
               <div class="project-entry-copy">
                 <p class="eyebrow">3인 팀 · 팀장 및 서버 개발</p>
                 <h3>Boss Toss</h3>
+                <p class="project-description">전투 입력 RPC 접수 평균 <strong>112.1 → 16.7 ms</strong></p>
                 <p class="project-stack">C# · .NET 10 · MagicOnion</p>
-                <p class="project-description">4종 입력 RPC 접수 평균 <strong>112.1 → 16.7 ms</strong></p>
+                <span class="project-jump">상세 사례 보기</span>
               </div>
             </a>
           </li>
           <li class="project-featured">
-            <a class="project-entry" href="#tcp-fighter">
+            <a class="project-entry" href="#session-cleanup">
               <img class="project-thumb" src="./assets/tcp-fighter.webp" alt="" width="641" height="482">
               <div class="project-entry-copy">
                 <p class="eyebrow">개인 프로젝트 · 서버 개발</p>
                 <h3>Select MMO TCP Fighter</h3>
+                <p class="project-description">세션 회수 시점을 분리해 접속 집중 시 입장 실패 해결</p>
                 <p class="project-stack">C++ · Windows 소켓 · select</p>
-                <p class="project-description">회수 시점을 분리해 접속 집중 시 입장 실패 해결</p>
+                <span class="project-jump">상세 사례 보기</span>
               </div>
             </a>
           </li>
           <li class="project-compact">
-            <a class="project-entry" href="#dragon-village">
+            <a class="project-entry" href="#event-minigame">
               <div class="project-entry-copy">
                 <p class="eyebrow">하이브로 · 라이브 클라이언트</p>
                 <h3>Dragon Village Collection</h3>
+                <p class="project-description">라이브 경매·이벤트 개발, 포탈 누락 수정</p>
                 <p class="project-stack">Lua · Cocos-2D</p>
-                <p class="project-description">경매 입찰 정보 갱신, 이벤트·출석부·미니게임 개발</p>
+                <span class="project-jump">상세 사례 보기</span>
               </div>
             </a>
           </li>
@@ -103,8 +106,9 @@
               <div class="project-entry-copy">
                 <p class="eyebrow">3인 팀 · 팀장 및 전투 개발</p>
                 <h3>Undead Slayer</h3>
+                <p class="project-description">이동·대시·공격 구현, 전투 애니메이션 전환 수정</p>
                 <p class="project-stack">Unity · C#</p>
-                <p class="project-description">횡스크롤 액션의 이동·대시·공격 구현</p>
+                <span class="project-jump">프로젝트 보기</span>
               </div>
             </a>
           </li>
@@ -113,8 +117,9 @@
               <div class="project-entry-copy">
                 <p class="eyebrow">팀 프로젝트 · 팀장</p>
                 <h3>Medi App</h3>
+                <p class="project-description">공공데이터를 활용한 응급 상황 지원 앱 제작</p>
                 <p class="project-stack">Android · 공공데이터 API</p>
-                <p class="project-description">응급 상황을 돕는 앱</p>
+                <span class="project-jump">프로젝트 보기</span>
               </div>
             </a>
           </li>
@@ -149,7 +154,7 @@
         <div class="case-stack">
           <article class="case" id="battle-input" aria-labelledby="rpc-title">
             <header class="case-head">
-              <p class="eyebrow">연속 입력의 RPC 접수</p>
+              <p class="eyebrow"><a href="#boss-toss">Boss Toss</a> · 연속 입력의 RPC 접수</p>
               <h3 id="rpc-title">mailbox에서 먼저 응답해 전투 입력의 접수 대기를 줄였습니다</h3>
             </header>
             <figure class="case-visual">
@@ -450,7 +455,7 @@ if (usedSize &lt; totalSize)
 
           <article class="case" id="session-cleanup" aria-labelledby="session-title">
             <header class="case-head">
-              <p class="eyebrow">세션 삭제 시점</p>
+              <p class="eyebrow"><a href="#tcp-fighter">Select MMO TCP Fighter</a> · 세션 삭제 시점</p>
               <h3 id="session-title">소켓 종료와 객체 회수 시점을 나눠 입장 실패를 해결했습니다</h3>
             </header>
             <figure class="case-visual">
@@ -541,7 +546,7 @@ FlushDisconnectedSessions();</code></pre>
         <div class="case-stack">
           <article class="case" id="event-minigame" aria-labelledby="event-minigame-title">
             <header class="case-head">
-              <p class="eyebrow">이벤트 미니게임</p>
+              <p class="eyebrow"><a href="#dragon-village">Dragon Village Collection</a> · 이벤트 미니게임</p>
               <h3 id="event-minigame-title">일일 초기화 뒤 다음 단계 포탈이 사라지는 문제를 수정했습니다</h3>
             </header>
             <figure class="case-visual">
@@ -628,97 +633,158 @@ FlushDisconnectedSessions();</code></pre>
           <h2 id="boss-toss-notes-title">Boss Toss 추가 작업 기록</h2>
         </div>
         <div class="supplemental-list">
-          <details class="expand" id="boss-toss-fixes">
-            <summary>문제 해결 · 이동 방향, 언어 초기화, 공 판정, CI</summary>
-            <div class="expanded-body">
-              <dl class="evidence-list">
-                <div>
-                  <dt>키를 떼면 방향 반전</dt>
-                  <dd>다른 플레이어 화면에서만 방향이 180° 뒤집혔습니다. 서버가 정지 시점의 클라이언트 좌표를 뒤쪽의 새 목적지로 해석했습니다. 정지 의도를 명시해 목적지만 비우고, 위치·마지막 방향은 보존하도록 고쳤습니다. 서버와 Mock 모두 뒤쪽 좌표를 줘도 방향을 유지하는 회귀 테스트를 추가했습니다. <span class="evidence-note">PR #144</span></dd>
+          <section class="supplemental-group" id="boss-toss-fixes" aria-labelledby="boss-toss-fixes-title">
+            <h3 id="boss-toss-fixes-title">문제 해결</h3>
+            <div class="supplemental-items">
+              <details class="expand note-entry" id="note-facing-on-stop">
+                <summary>
+                  <span class="note-title">이동 키를 떼면 원격 캐릭터가 반대로 보는 문제</span>
+                  <span class="note-result">정지 요청에서 위치와 마지막 방향을 유지하도록 수정</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>다른 플레이어 화면에서만 방향이 180° 뒤집혔습니다. 서버가 정지 시점의 클라이언트 좌표를 뒤쪽의 새 목적지로 해석했습니다. 정지 의도를 명시해 목적지만 비우고, 위치·마지막 방향은 보존하도록 고쳤습니다. 서버와 Mock 모두 뒤쪽 좌표를 줘도 방향을 유지하는 회귀 테스트를 추가했습니다. <span class="evidence-note">PR #144</span></p>
                 </div>
-                <div>
-                  <dt>언어 초기화 중 멈춘 Windows 빌드</dt>
-                  <dd>실행 중 멈춘 프로세스의 덤프와 같은 빌드의 PDB를 확보했습니다. Codex로 심볼을 맞춰 <code>Awake</code> → 로케일 초기화 → <code>WaitForCompletion</code> → AssetBundle 언로드 대기를 추적했습니다. 팀원이 로케일 확정을 비동기로 기다리도록 수정했고, 저는 수정 후 정상 빌드까지 확인했습니다. <span class="evidence-note">PR #547</span></dd>
+              </details>
+              <details class="expand note-entry" id="note-locale-startup">
+                <summary>
+                  <span class="note-title">Windows 빌드의 언어 초기화 멈춤</span>
+                  <span class="note-result">덤프와 PDB로 동기 대기를 특정하고 수정 빌드 확인</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>실행 중 멈춘 프로세스의 덤프와 같은 빌드의 PDB를 확보했습니다. Codex로 심볼을 맞춰 <code>Awake</code> → 로케일 초기화 → <code>WaitForCompletion</code> → AssetBundle 언로드 대기를 추적했습니다. 팀원이 로케일 확정을 비동기로 기다리도록 수정했고, 저는 수정 후 정상 빌드까지 확인했습니다. <span class="evidence-note">PR #547</span></p>
                 </div>
-                <div>
-                  <dt>관통 공의 중복 피해</dt>
-                  <dd>공이 보스를 한 번 통과하는 동안 HP가 3씩 세 번 줄었습니다. 움직이는 보스와 공의 이전 위치를 비교하며 접촉을 일찍 끝내고 있었습니다. 공이 첫 타격 전 경계와 현재 경계를 모두 벗어날 때 접촉을 끝내도록 바꿨습니다. 20·30 Hz, 벽 반사, 이탈 후 재진입을 포함해 회귀 18건을 추가했습니다. <span class="evidence-note">PR #1167</span></dd>
+              </details>
+              <details class="expand note-entry" id="note-piercing-ball">
+                <summary>
+                  <span class="note-title">관통 공의 중복 피해</span>
+                  <span class="note-result">한 번 통과할 때 한 번만 피해를 적용하도록 수정 · 회귀 18건 추가</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>공이 보스를 한 번 통과하는 동안 HP가 3씩 세 번 줄었습니다. 움직이는 보스와 공의 이전 위치를 비교하며 접촉을 일찍 끝내고 있었습니다. 공이 첫 타격 전 경계와 현재 경계를 모두 벗어날 때 접촉을 끝내도록 바꿨습니다. 20·30 Hz, 벽 반사, 이탈 후 재진입을 포함해 회귀 18건을 추가했습니다. <span class="evidence-note">PR #1167</span></p>
                 </div>
-                <div>
-                  <dt>씬 테스트 CI 단축</dt>
-                  <dd>씬 테스트 21건을 한 PlayMode 실행으로 묶어 도메인 리로드를 줄였습니다. 결과 XML과 실행 목록을 대조해 누락·중복을 검사했습니다. 같은 Windows 러너에서 테스트 단계 합계는 <strong>18분 23초 → 14분 56초</strong>로 줄었습니다. <span class="evidence-note">PR #751</span></dd>
+              </details>
+              <details class="expand note-entry" id="note-scene-ci">
+                <summary>
+                  <span class="note-title">씬 테스트 CI 단축</span>
+                  <span class="note-result">씬 테스트 21건을 묶어 테스트 단계 18분 23초 → 14분 56초</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>씬 테스트 21건을 한 PlayMode 실행으로 묶어 도메인 리로드를 줄였습니다. 결과 XML과 실행 목록을 대조해 누락·중복을 검사했습니다. 같은 Windows 러너에서 테스트 단계 합계는 <strong>18분 23초 → 14분 56초</strong>로 줄었습니다. <span class="evidence-note">PR #751</span></p>
                 </div>
-              </dl>
+              </details>
             </div>
-          </details>
+          </section>
 
-          <details class="expand" id="boss-toss-decisions">
-            <summary>서버 설계 · 샤드의 쓰기 경계와 전용 서버를 선택한 이유</summary>
-            <div class="expanded-body">
-              <dl class="evidence-list">
-                <div>
-                  <dt>샤드와 mailbox</dt>
-                  <dd>팀은 전투마다 담당 샤드를 정하고, 해당 샤드만 전투 상태를 쓰도록 설계했습니다. 여러 요청은 mailbox에 넣어 담당 샤드에서 순서대로 꺼내고, 고정 틱에서 판정합니다. 같은 전투 상태를 여러 스레드가 동시에 변경할 여지를 줄이면서 별도 샤드에서는 다른 전투를 진행할 수 있습니다. 저는 입력 접수 응답과 틱의 실행 판정을 분리했습니다.</dd>
+          <section class="supplemental-group" id="boss-toss-decisions" aria-labelledby="boss-toss-decisions-title">
+            <h3 id="boss-toss-decisions-title">서버 설계</h3>
+            <div class="supplemental-items">
+              <details class="expand note-entry" id="note-shard-mailbox">
+                <summary>
+                  <span class="note-title">샤드와 mailbox</span>
+                  <span class="note-result">담당 샤드만 전투 상태를 갱신하고 입력 접수와 판정을 분리</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>팀은 전투마다 담당 샤드를 정하고, 해당 샤드만 전투 상태를 쓰도록 설계했습니다. 여러 요청은 mailbox에 넣어 담당 샤드에서 순서대로 꺼내고, 고정 틱에서 판정합니다. 같은 전투 상태를 여러 스레드가 동시에 변경할 여지를 줄이면서 별도 샤드에서는 다른 전투를 진행할 수 있습니다. 저는 입력 접수 응답과 틱의 실행 판정을 분리했습니다.</p>
                 </div>
-                <div>
-                  <dt>전용 서버 선택</dt>
-                  <dd>개발 속도를 높일 대안으로 리슨 서버·P2P와 Photon을 검토했습니다. 리슨 서버로 바꿔도 동기화와 서버·클라이언트 작업 간 인계는 남았습니다. 팀은 호스트의 로컬 입력 이점과 접속 품질 의존을 줄이고, 향후 일일 퀘스트·상점의 보상과 거래를 중앙에서 검증하려고 전용 서버를 유지했습니다. Unity 클라이언트와 별도 .NET 서버의 판정·운영 흐름은 직접 구축했습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-dedicated-server">
+                <summary>
+                  <span class="note-title">전용 서버를 선택한 이유</span>
+                  <span class="note-result">호스트 의존을 줄이고 보상·거래를 중앙에서 검증하는 방향 선택</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>개발 속도를 높일 대안으로 리슨 서버·P2P와 Photon을 검토했습니다. 리슨 서버로 바꿔도 동기화와 서버·클라이언트 작업 간 인계는 남았습니다. 팀은 호스트의 로컬 입력 이점과 접속 품질 의존을 줄이고, 향후 일일 퀘스트·상점의 보상과 거래를 중앙에서 검증하려고 전용 서버를 유지했습니다. Unity 클라이언트와 별도 .NET 서버의 판정·운영 흐름은 직접 구축했습니다.</p>
                 </div>
-                <div>
-                  <dt>클라우드 운영 실습</dt>
-                  <dd>교육 과정의 지원비로 클라우드를 사용할 수 있어 배포·계측·운영까지 경험할 수 있었습니다. 데모에서 친구 초대는 Steam을 쓰되, 참가자는 전용 서버가 발급한 방으로 연결했습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-cloud-operations">
+                <summary>
+                  <span class="note-title">클라우드 배포·운영</span>
+                  <span class="note-result">배포·계측을 경험하고 Steam 초대를 전용 서버 방 참가로 연결</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>교육 과정의 지원비로 클라우드를 사용할 수 있어 배포·계측·운영까지 경험할 수 있었습니다. 데모에서 친구 초대는 Steam을 쓰되, 참가자는 전용 서버가 발급한 방으로 연결했습니다.</p>
                 </div>
-              </dl>
+              </details>
             </div>
-          </details>
+          </section>
 
-          <details class="expand" id="boss-toss-launch">
-            <summary>출시와 홍보 · Steam 데모, 넥스트 페스트, 기사, 스트리머</summary>
-            <div class="expanded-body">
-              <dl class="evidence-list">
-                <div>
-                  <dt>Steam 데모와 넥스트 페스트</dt>
-                  <dd>팀장으로 Steamworks 상점 기본 정보를 정리하고, 서버 쪽에서 Steam 로그인과 친구 초대를 기존 방 참가 흐름에 연결했습니다. 팀은 <time datetime="2026-10-19">2026년 10월 19일</time> 데모를 공개하고 10월 Steam 넥스트 페스트에 참가했습니다.</dd>
+          <section class="supplemental-group" id="boss-toss-launch" aria-labelledby="boss-toss-launch-title">
+            <h3 id="boss-toss-launch-title">출시와 홍보</h3>
+            <div class="supplemental-items">
+              <details class="expand note-entry" id="note-steam-demo">
+                <summary>
+                  <span class="note-title">Steam 데모와 넥스트 페스트</span>
+                  <span class="note-result">2026년 10월 19일 데모 공개 · Steam 넥스트 페스트 참가</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>팀장으로 Steamworks 상점 기본 정보를 정리하고, 서버 쪽에서 Steam 로그인과 친구 초대를 기존 방 참가 흐름에 연결했습니다. 팀은 <time datetime="2026-10-19">2026년 10월 19일</time> 데모를 공개하고 10월 Steam 넥스트 페스트에 참가했습니다.</p>
+                  <div class="case-links">
+                    <a href="https://store.steampowered.com/app/5379410/">Steam 데모</a>
+                  </div>
                 </div>
-                <div>
-                  <dt>프레스킷과 기사</dt>
-                  <dd>팀에서 한·영·일 게임 소개, 스크린샷 5장, GIF 4개, 로고를 담은 프레스킷을 배포했습니다. 자료 발송과 실제 게재를 따로 기록했고, <strong>국내외 매체 4곳</strong>에서 Boss Toss를 소개한 것을 확인했습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-press-kit">
+                <summary>
+                  <span class="note-title">프레스킷과 기사</span>
+                  <span class="note-result">3개 언어 자료를 배포하고 국내외 매체 4곳의 소개 확인</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>팀에서 한·영·일 게임 소개, 스크린샷 5장, GIF 4개, 로고를 담은 프레스킷을 배포했습니다. 자료 발송과 실제 게재를 따로 기록했고, <strong>국내외 매체 4곳</strong>에서 Boss Toss를 소개한 것을 확인했습니다.</p>
+                  <div class="case-links">
+                    <a href="https://www.inven.co.kr/webzine/news/?iskin=eos&amp;news=322404&amp;sclass=25">인벤 넥스트 페스트 기사</a>
+                    <a href="https://m.gamechosun.co.kr/news/view.php?no=226790">게임조선 기사</a>
+                    <a href="https://www.pinoygaming.net/too-angry-to-clean-boss-toss-co-op-indie-games/">Pinoy Gaming Network 기사</a>
+                    <a href="https://gamekarta.com/game-multiplayer-november-2026/">Gamekarta 기사</a>
+                  </div>
                 </div>
-                <div>
-                  <dt>스트리머 마케팅</dt>
-                  <dd>크리에이터 협업을 위해 플레이 영상·상점 페이지 등 소개 자료를 정리하고 MCN과 캠페인 조건을 협의했습니다. <time datetime="2026-11-06">11월 6일</time> 치지직에서 베이라이트 3인이 Boss Toss 유료 협업 방송을 진행했습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-streamer-campaign">
+                <summary>
+                  <span class="note-title">스트리머 협업</span>
+                  <span class="note-result">11월 6일 치지직에서 베이라이트 3인 광고 합방 진행</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>크리에이터 협업을 위해 플레이 영상·상점 페이지 등 소개 자료를 정리하고 MCN과 캠페인 조건을 협의했습니다. <time datetime="2026-11-06">11월 6일</time> 치지직에서 베이라이트 3인이 Boss Toss 유료 협업 방송을 진행했습니다.</p>
+                  <div class="case-links">
+                    <a href="https://chzzk.naver.com/video/16053782">치지직 광고 합방 다시보기</a>
+                  </div>
                 </div>
-              </dl>
-              <div class="case-links">
-                <a href="https://store.steampowered.com/app/5379410/">Steam 데모</a>
-                <a href="https://www.inven.co.kr/webzine/news/?iskin=eos&amp;news=322404&amp;sclass=25">인벤 넥스트 페스트 기사</a>
-                <a href="https://m.gamechosun.co.kr/news/view.php?no=226790">게임조선 기사</a>
-                <a href="https://www.pinoygaming.net/too-angry-to-clean-boss-toss-co-op-indie-games/">Pinoy Gaming Network 기사</a>
-                <a href="https://gamekarta.com/game-multiplayer-november-2026/">Gamekarta 기사</a>
-                <a href="https://chzzk.naver.com/video/16053782">치지직 광고 합방 다시보기</a>
-              </div>
+              </details>
             </div>
-          </details>
+          </section>
 
-          <details class="expand" id="boss-toss-pivot">
-            <summary>팀 피벗 · 인상 깊었던 재미를 공 랠리로 좁힌 과정</summary>
-            <div class="expanded-body">
-              <dl class="evidence-list">
-                <div>
-                  <dt>플레이에서 찾은 재미</dt>
-                  <dd>로스트아크의 보스 패턴과 월드 오브 워크래프트 켈타스전에서 규칙을 먼저 하나씩 배우고 마지막에 조합하는 방식을 분석했습니다. 슬레이 더 스파이어처럼 경로를 고르고, 중간 보스와 이벤트를 거치며 최종 보스의 규칙을 익히는 안을 제안했습니다.</dd>
+          <section class="supplemental-group" id="boss-toss-pivot" aria-labelledby="boss-toss-pivot-title">
+            <h3 id="boss-toss-pivot-title">팀 피벗</h3>
+            <div class="supplemental-items">
+              <details class="expand note-entry" id="note-game-research">
+                <summary>
+                  <span class="note-title">플레이에서 찾은 재미</span>
+                  <span class="note-result">레이드의 규칙 학습을 분석해 중간 보스와 경로 선택을 제안</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>로스트아크의 보스 패턴과 월드 오브 워크래프트 켈타스전에서 규칙을 먼저 하나씩 배우고 마지막에 조합하는 방식을 분석했습니다. 슬레이 더 스파이어처럼 경로를 고르고, 중간 보스와 이벤트를 거치며 최종 보스의 규칙을 익히는 안을 제안했습니다.</p>
                 </div>
-                <div>
-                  <dt>무엇을 바꿨는가</dt>
-                  <dd>기믹을 단계별로 만들고 검증하기에는 제작 범위가 컸고, 기존 기획은 플레이어가 왜 협동해야 하는지 설명하기 어려웠습니다. 팀 회의에서 <strong>공을 받아치고 → 동료에게 이어 주고 → 강해진 공을 보스에게 돌려보내는</strong> 행동을 핵심으로 정했습니다. 초기 프로토타입은 공격 버튼 하나로 시작했습니다. 휴먼 폴 플랫의 가벼운 물리적 방해도 협동 중 실수가 웃음이 되는 참고 사례였습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-rally-pivot">
+                <summary>
+                  <span class="note-title">공 랠리를 중심으로 한 전환</span>
+                  <span class="note-result">공을 받아 동료에게 패스한 뒤 보스에게 돌려보내는 루프 채택</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>기믹을 단계별로 만들고 검증하기에는 제작 범위가 컸고, 기존 기획은 플레이어가 왜 협동해야 하는지 설명하기 어려웠습니다. 팀 회의에서 <strong>공을 받아치고 → 동료에게 이어 주고 → 강해진 공을 보스에게 돌려보내는</strong> 행동을 핵심으로 정했습니다. 초기 프로토타입은 공격 버튼 하나로 시작했습니다. 휴먼 폴 플랫의 가벼운 물리적 방해도 협동 중 실수가 웃음이 되는 참고 사례였습니다.</p>
                 </div>
-                <div>
-                  <dt>피벗 신청과 제작 범위</dt>
-                  <dd>팀장으로 피벗 신청서와 핵심 전투 범위를 정리했습니다. Unity·.NET 기반은 재사용하고, 보스마다 새로 제작할 요소를 줄여 공 물리·서버 판정·타격 피드백에 집중했습니다.</dd>
+              </details>
+              <details class="expand note-entry" id="note-pivot-scope">
+                <summary>
+                  <span class="note-title">피벗 신청과 제작 범위</span>
+                  <span class="note-result">Unity·.NET을 재사용해 공 물리·서버 판정·타격 피드백에 집중</span>
+                </summary>
+                <div class="expanded-body">
+                  <p>팀장으로 피벗 신청서와 핵심 전투 범위를 정리했습니다. Unity·.NET 기반은 재사용하고, 보스마다 새로 제작할 요소를 줄여 공 물리·서버 판정·타격 피드백에 집중했습니다.</p>
                 </div>
-              </dl>
+              </details>
             </div>
-          </details>
+          </section>
         </div>
       </div>
     </section>

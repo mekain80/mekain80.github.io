@@ -74,6 +74,7 @@
   }
 
   .project-entry-copy { display: block; }
+  .project-jump { display: none; }
   .project-thumb, .project-stack { display: block; }
   .project-entry h3 { margin: .15rem 0; font-size: 12pt; }
   .project-entry .eyebrow { max-width: none; text-align: left; }
@@ -219,8 +220,19 @@
 
   .supplemental { break-before: page; }
   .supplemental-list { display: block; }
-  .supplemental-list > details + details { margin-top: 3mm; }
+  .supplemental-group + .supplemental-group { margin-top: 3mm; }
   #boss-toss-launch { break-before: page; margin-top: 0; }
+  .supplemental-group h3 { margin-bottom: 1.5mm; font-size: 13pt; }
+  .supplemental-items { display: block; }
+  .supplemental-items > details + details { margin-top: 1.5mm; }
+  .note-entry > summary { display: block; padding: .3rem .65rem; }
+  .note-entry > summary::after { display: none; }
+  .note-result { display: block; }
+  .note-entry > .expanded-body {
+    margin-inline: .65rem;
+    padding: .35rem 0 .45rem;
+    font-size: 9.5pt;
+  }
   .supplemental-list .case-links { gap: .35rem .75rem; }
 
   .project-brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
