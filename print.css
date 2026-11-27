@@ -85,7 +85,7 @@
 
   .chapter:nth-of-type(even) { background: var(--canvas); }
 
-  #cases, #room-reentry, #tcp-fighter, #session-cleanup, #dragon-village {
+  #cases, #room-reentry, #battle-tick, #tcp-fighter, #session-cleanup, #dragon-village {
     break-before: page;
   }
 
@@ -120,13 +120,13 @@
 
   .case:not(:first-child) { margin-top: 5mm; }
 
-  #room-reentry, #session-cleanup {
+  #room-reentry, #battle-tick, #session-cleanup {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
   }
 
-  .case > * + * { margin-block-start: 3mm; }
+  .case > * + * { margin-block-start: 2.4mm; }
   .case-head { margin-bottom: 0; gap: .3rem; }
   .case-head h3 { font-size: 16pt; }
 
@@ -171,6 +171,37 @@
 
   .expand > summary::-webkit-details-marker { display: none; }
   .expanded-body { gap: .55rem; padding: 0 .7rem .65rem; }
+  .evidence-list { font-size: 9.5pt; }
+  .evidence-list > div { padding-block: .28rem; break-inside: avoid; }
+
+  .boss-overview {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, .8fr);
+    margin-bottom: 2.5mm;
+  }
+
+  .boss-overview .scope-grid { padding-block: .35rem; gap: .3rem; }
+  #battle-input { padding-top: 2.5mm; }
+  #battle-input .story-step { padding: 2.2mm; }
+
+  #battle-input .expanded-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    align-items: start;
+    gap: 3mm;
+  }
+
+  #battle-input .evidence-list > div {
+    display: block;
+    padding-block: .28rem;
+  }
+
+  #battle-input .evidence-list dt,
+  #battle-input .evidence-list dd { display: inline; }
+  #battle-input .evidence-list dt { margin-inline-end: .35rem; }
+
+  .career-overview .scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4mm;
+  }
   .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5mm; }
   .code-block figcaption { padding: .4rem .55rem; }
   .code-block pre {
@@ -182,7 +213,7 @@
   }
 
   .chapter[aria-labelledby="other-projects-title"] {
-    margin-block-start: 8mm;
+    margin-block-start: 4mm;
     break-inside: avoid;
   }
 
@@ -191,7 +222,7 @@
 
   .site-footer {
     padding-block: 3mm 0;
-    margin-block-start: 6mm;
+    margin-block-start: 3mm;
     break-inside: avoid;
   }
 

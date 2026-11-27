@@ -604,6 +604,24 @@ main [id] { scroll-margin-top: 1.4rem; }
 
 .project-brief h3 { font-size: clamp(1.18rem, 2.5vw, 1.45rem); }
 
+.evidence-list {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.evidence-list > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 19%) minmax(0, 1fr);
+  gap: .35rem 1rem;
+  padding: .65rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.evidence-list dt { color: var(--ink); font-weight: 750; }
+.evidence-list dd { margin: 0; }
+.evidence-list dd strong { color: var(--blue-dark); }
+.evidence-note { color: var(--muted); font-size: .88rem; }
+
 .code-block {
   min-width: 0;
   overflow: hidden;
@@ -667,16 +685,17 @@ main [id] { scroll-margin-top: 1.4rem; }
 
 @media (max-width: 50rem) {
   .case-story { grid-template-columns: minmax(0, 1fr); }
+  .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 43rem) {
   .project-overview, .code-grid, .project-brief-grid, .project-index-grid { grid-template-columns: minmax(0, 1fr); }
   .project-featured, .project-compact { grid-column: auto; }
-  .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .case-stack { gap: 2rem; }
 }
 
 @media (max-width: 35rem) {
+  .evidence-list > div { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 1rem; padding-block: 1.15rem 1.7rem; }
   .hero h1 { font-size: clamp(2.15rem, 9vw, 2.5rem); }
   .profile-intro, .profile-main { gap: .6rem; }
