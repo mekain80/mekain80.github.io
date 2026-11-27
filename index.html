@@ -138,6 +138,7 @@
             <div class="actions">
               <a class="button primary" href="#battle-input">서버 구현 사례</a>
               <a class="button secondary" href="https://store.steampowered.com/app/5379410/">Steam 데모</a>
+              <a class="button secondary" href="#boss-toss-notes">추가 작업 기록</a>
             </div>
           </div>
           <figure class="hero-figure">
@@ -618,6 +619,106 @@ FlushDisconnectedSessions();</code></pre>
             <h3 id="medi-app-title">Medi App</h3>
             <p>Android와 공공데이터 API를 활용한 응급 상황 지원 앱입니다.</p>
           </article>
+        </div>
+      </div>
+    </section>
+    <section class="chapter supplemental" id="boss-toss-notes" aria-labelledby="boss-toss-notes-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="boss-toss-notes-title">Boss Toss 추가 작업 기록</h2>
+        </div>
+        <div class="supplemental-list">
+          <details class="expand" id="boss-toss-fixes">
+            <summary>문제 해결 · 이동 방향, 언어 초기화, 공 판정, CI</summary>
+            <div class="expanded-body">
+              <dl class="evidence-list">
+                <div>
+                  <dt>키를 떼면 방향 반전</dt>
+                  <dd>다른 플레이어 화면에서만 방향이 180° 뒤집혔습니다. 서버가 정지 시점의 클라이언트 좌표를 뒤쪽의 새 목적지로 해석했습니다. 정지 의도를 명시해 목적지만 비우고, 위치·마지막 방향은 보존하도록 고쳤습니다. 서버와 Mock 모두 뒤쪽 좌표를 줘도 방향을 유지하는 회귀 테스트를 추가했습니다. <span class="evidence-note">PR #144</span></dd>
+                </div>
+                <div>
+                  <dt>언어 초기화 중 멈춘 Windows 빌드</dt>
+                  <dd>실행 중 멈춘 프로세스의 덤프와 같은 빌드의 PDB를 확보했습니다. Codex로 심볼을 맞춰 <code>Awake</code> → 로케일 초기화 → <code>WaitForCompletion</code> → AssetBundle 언로드 대기를 추적했습니다. 팀원이 로케일 확정을 비동기로 기다리도록 수정했고, 저는 수정 후 정상 빌드까지 확인했습니다. <span class="evidence-note">PR #547</span></dd>
+                </div>
+                <div>
+                  <dt>관통 공의 중복 피해</dt>
+                  <dd>공이 보스를 한 번 통과하는 동안 HP가 3씩 세 번 줄었습니다. 움직이는 보스와 공의 이전 위치를 비교하며 접촉을 일찍 끝내고 있었습니다. 공이 첫 타격 전 경계와 현재 경계를 모두 벗어날 때 접촉을 끝내도록 바꿨습니다. 20·30 Hz, 벽 반사, 이탈 후 재진입을 포함해 회귀 18건을 추가했습니다. <span class="evidence-note">PR #1167</span></dd>
+                </div>
+                <div>
+                  <dt>씬 테스트 CI 단축</dt>
+                  <dd>씬 테스트 21건을 한 PlayMode 실행으로 묶어 도메인 리로드를 줄였습니다. 결과 XML과 실행 목록을 대조해 누락·중복을 검사했습니다. 같은 Windows 러너에서 테스트 단계 합계는 <strong>18분 23초 → 14분 56초</strong>로 줄었습니다. <span class="evidence-note">PR #751</span></dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+
+          <details class="expand" id="boss-toss-decisions">
+            <summary>서버 설계 · 샤드의 쓰기 경계와 전용 서버를 선택한 이유</summary>
+            <div class="expanded-body">
+              <dl class="evidence-list">
+                <div>
+                  <dt>샤드와 mailbox</dt>
+                  <dd>팀은 전투마다 담당 샤드를 정하고, 해당 샤드만 전투 상태를 쓰도록 설계했습니다. 여러 요청은 mailbox에 넣어 담당 샤드에서 순서대로 꺼내고, 고정 틱에서 판정합니다. 같은 전투 상태를 여러 스레드가 동시에 변경할 여지를 줄이면서 별도 샤드에서는 다른 전투를 진행할 수 있습니다. 저는 입력 접수 응답과 틱의 실행 판정을 분리했습니다.</dd>
+                </div>
+                <div>
+                  <dt>전용 서버 선택</dt>
+                  <dd>개발 속도를 높일 대안으로 리슨 서버·P2P와 Photon을 검토했습니다. 리슨 서버로 바꿔도 동기화와 서버·클라이언트 작업 간 인계는 남았습니다. 팀은 호스트의 로컬 입력 이점과 접속 품질 의존을 줄이고, 향후 일일 퀘스트·상점의 보상과 거래를 중앙에서 검증하려고 전용 서버를 유지했습니다. Unity 클라이언트와 별도 .NET 서버의 판정·운영 흐름은 직접 구축했습니다.</dd>
+                </div>
+                <div>
+                  <dt>클라우드 운영 실습</dt>
+                  <dd>교육 과정의 지원비로 클라우드를 사용할 수 있어 배포·계측·운영까지 경험할 수 있었습니다. 데모에서 친구 초대는 Steam을 쓰되, 참가자는 전용 서버가 발급한 방으로 연결했습니다.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+
+          <details class="expand" id="boss-toss-launch">
+            <summary>출시와 홍보 · Steam 데모, 넥스트 페스트, 기사, 스트리머</summary>
+            <div class="expanded-body">
+              <dl class="evidence-list">
+                <div>
+                  <dt>Steam 데모와 넥스트 페스트</dt>
+                  <dd>팀장으로 Steamworks 상점 기본 정보를 정리하고, 서버 쪽에서 Steam 로그인과 친구 초대를 기존 방 참가 흐름에 연결했습니다. 팀은 <time datetime="2026-10-19">2026년 10월 19일</time> 데모를 공개하고 10월 Steam 넥스트 페스트에 참가했습니다.</dd>
+                </div>
+                <div>
+                  <dt>프레스킷과 기사</dt>
+                  <dd>팀에서 한·영·일 게임 소개, 스크린샷 5장, GIF 4개, 로고를 담은 프레스킷을 배포했습니다. 자료 발송과 실제 게재를 따로 기록했고, <strong>국내외 매체 4곳</strong>에서 Boss Toss를 소개한 것을 확인했습니다.</dd>
+                </div>
+                <div>
+                  <dt>스트리머 마케팅</dt>
+                  <dd>크리에이터 협업을 위해 플레이 영상·상점 페이지 등 소개 자료를 정리하고 MCN과 캠페인 조건을 협의했습니다. <time datetime="2026-11-06">11월 6일</time> 치지직에서 베이라이트 3인이 Boss Toss 유료 협업 방송을 진행했습니다.</dd>
+                </div>
+              </dl>
+              <div class="case-links">
+                <a href="https://store.steampowered.com/app/5379410/">Steam 데모</a>
+                <a href="https://www.inven.co.kr/webzine/news/?iskin=eos&amp;news=322404&amp;sclass=25">인벤 넥스트 페스트 기사</a>
+                <a href="https://m.gamechosun.co.kr/news/view.php?no=226790">게임조선 기사</a>
+                <a href="https://www.pinoygaming.net/too-angry-to-clean-boss-toss-co-op-indie-games/">Pinoy Gaming Network 기사</a>
+                <a href="https://gamekarta.com/game-multiplayer-november-2026/">Gamekarta 기사</a>
+                <a href="https://chzzk.naver.com/video/16053782">치지직 광고 합방 다시보기</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="expand" id="boss-toss-pivot">
+            <summary>팀 피벗 · 인상 깊었던 재미를 공 랠리로 좁힌 과정</summary>
+            <div class="expanded-body">
+              <dl class="evidence-list">
+                <div>
+                  <dt>플레이에서 찾은 재미</dt>
+                  <dd>로스트아크의 보스 패턴과 월드 오브 워크래프트 켈타스전에서 규칙을 먼저 하나씩 배우고 마지막에 조합하는 방식을 분석했습니다. 슬레이 더 스파이어처럼 경로를 고르고, 중간 보스와 이벤트를 거치며 최종 보스의 규칙을 익히는 안을 제안했습니다.</dd>
+                </div>
+                <div>
+                  <dt>무엇을 바꿨는가</dt>
+                  <dd>기믹을 단계별로 만들고 검증하기에는 제작 범위가 컸고, 기존 기획은 플레이어가 왜 협동해야 하는지 설명하기 어려웠습니다. 팀 회의에서 <strong>공을 받아치고 → 동료에게 이어 주고 → 강해진 공을 보스에게 돌려보내는</strong> 행동을 핵심으로 정했습니다. 초기 프로토타입은 공격 버튼 하나로 시작했습니다. 휴먼 폴 플랫의 가벼운 물리적 방해도 협동 중 실수가 웃음이 되는 참고 사례였습니다.</dd>
+                </div>
+                <div>
+                  <dt>피벗 신청과 제작 범위</dt>
+                  <dd>팀장으로 피벗 신청서와 핵심 전투 범위를 정리했습니다. Unity·.NET 기반은 재사용하고, 보스마다 새로 제작할 요소를 줄여 공 물리·서버 판정·타격 피드백에 집중했습니다.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
         </div>
       </div>
     </section>

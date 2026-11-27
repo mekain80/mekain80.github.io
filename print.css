@@ -217,6 +217,12 @@
     break-inside: avoid;
   }
 
+  .supplemental { break-before: page; }
+  .supplemental-list { display: block; }
+  .supplemental-list > details + details { margin-top: 3mm; }
+  #boss-toss-launch { break-before: page; margin-top: 0; }
+  .supplemental-list .case-links { gap: .35rem .75rem; }
+
   .project-brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-brief { padding: 3mm; }
 

@@ -566,6 +566,13 @@ main [id] { scroll-margin-top: 1.4rem; }
 
 .expand > summary:hover { color: var(--blue-dark); }
 
+.supplemental-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.supplemental .evidence-note { white-space: nowrap; }
+
 .expanded-body {
   display: grid;
   gap: .8rem;
