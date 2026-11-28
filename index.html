@@ -42,7 +42,6 @@
           <nav class="actions profile-actions" aria-label="다운로드">
             <a class="button primary" href="./assets/resume.pdf" download="최수영_이력서.pdf">이력서 다운로드</a>
             <a class="button secondary" href="./assets/career-summary.pdf" download="최수영_경력기술서.pdf">경력기술서 다운로드</a>
-            <a class="button secondary" href="./assets/portfolio-a4-evidence.pdf" download="최수영_게임서버_포트폴리오.pdf">포트폴리오 PDF</a>
           </nav>
         </div>
         <aside class="profile-contact" aria-labelledby="profile-contact-title">
@@ -119,11 +118,12 @@
             </a>
           </li>
           <li class="project-compact">
-            <a class="project-entry" href="#event-minigame">
+            <a class="project-entry project-entry-photo" href="#event-minigame">
+              <img class="project-thumb" src="./assets/dragon-village.webp" alt="" width="504" height="896" loading="lazy">
               <div class="project-entry-copy">
                 <p class="eyebrow">하이브로 · 라이브 클라이언트</p>
                 <h3>Dragon Village Collection</h3>
-                <p class="project-description">라이브 경매·이벤트 개발, 포탈 누락 수정</p>
+                <p class="project-description">경매·이벤트 개발, 포탈 누락 수정</p>
                 <p class="project-stack">Lua · Cocos2d</p>
                 <span class="project-jump">상세 사례 보기</span>
               </div>
@@ -170,6 +170,7 @@
             </dl>
             <div class="actions">
               <a class="button primary" href="#battle-input">서버 구현 사례</a>
+              <a class="button secondary" href="#boss-toss-architecture">서버 구조도</a>
               <a class="button secondary" href="https://store.steampowered.com/app/5379410/">Steam 데모</a>
               <a class="button secondary" href="#boss-toss-notes">추가 작업 기록</a>
             </div>
@@ -179,10 +180,25 @@
             <figcaption><strong>Boss Toss</strong><span>Steam 데모 · 미라주 보스전</span></figcaption>
           </figure>
         </div>
+        <section class="case-visual server-architecture" id="boss-toss-architecture" aria-labelledby="boss-toss-architecture-title">
+          <h3 id="boss-toss-architecture-title">전투 서버 구조</h3>
+          <div class="architecture-grid">
+            <figure class="architecture-figure">
+              <a href="./assets/boss-toss-server.drawio.png" aria-label="전투 서버 구조도 크게 보기">
+                <img src="./assets/boss-toss-server.drawio.png" alt="Unity 전투 입력을 StageHub와 담당 샤드 mailbox가 접수하고, BattleRuntime이 고정 틱에서 판정한 결과를 이벤트와 스냅샷으로 Unity에 돌려보내는 구조" width="1589" height="1064" loading="lazy">
+              </a>
+            </figure>
+            <dl class="evidence-list">
+              <div><dt>입력 접수</dt><dd>StageHub는 입력이 담당 샤드의 mailbox에 등록되면 RPC 응답을 돌려줍니다.</dd></div>
+              <div><dt>전투 판정</dt><dd>전투 상태는 담당 샤드의 고정 틱에서 갱신합니다. 이동·타격·공의 상태를 서버에서 확정합니다.</dd></div>
+              <div><dt>결과 반영</dt><dd>Unity는 타격 같은 순간 결과를 이벤트로 받고, 위치와 전투 상태는 스냅샷에 맞춰 갱신합니다.</dd></div>
+            </dl>
+          </div>
+        </section>
         <div class="case-stack">
           <article class="case" id="battle-input" aria-labelledby="rpc-title">
             <header class="case-head">
-              <p class="eyebrow"><a href="#boss-toss">Boss Toss</a> · 연속 입력의 RPC 접수</p>
+              <p class="eyebrow"><a href="#boss-toss">Boss Toss</a> · 연속 입력의 RPC 접수 · <a href="#boss-toss-architecture">서버 구조도</a></p>
               <h3 id="rpc-title">mailbox에서 먼저 응답해 전투 입력의 접수 대기를 줄였습니다</h3>
             </header>
             <figure class="case-visual">
@@ -603,19 +619,28 @@ FlushDisconnectedSessions();</code></pre>
 
     <section class="chapter" id="dragon-village" aria-labelledby="dragon-village-title">
       <div class="container">
-        <div class="section-head career-overview">
-          <p class="eyebrow">하이브로 · 라이브 서비스</p>
-          <h2 id="dragon-village-title">Dragon Village Collection</h2>
-          <p class="lede">라이브 게임의 경매, 이벤트, 출석부와 미니게임 클라이언트 기능을 개발했습니다.</p>
-          <dl class="scope-grid">
-            <div><dt>기간</dt><dd>2024.02–2025.04</dd></div>
-            <div><dt>역할</dt><dd>클라이언트 프로그래머</dd></div>
-            <div><dt>담당</dt><dd>경매 입찰 정보 갱신, 콘텐츠 UI 구현과 운영 데이터 변경 대응</dd></div>
-            <div><dt>기술</dt><dd>Lua · Cocos-2D</dd></div>
-          </dl>
-          <div class="case-links">
-            <a href="https://play.google.com/store/apps/details?id=com.highbrow.games.dv">Google Play 게임 페이지</a>
+        <div class="project-overview">
+          <div class="section-head career-overview">
+            <p class="eyebrow">하이브로 · 라이브 서비스</p>
+            <h2 id="dragon-village-title">Dragon Village Collection</h2>
+            <p class="lede">라이브 게임의 경매, 이벤트, 출석부와 미니게임 클라이언트 기능을 개발했습니다.</p>
+            <dl class="scope-grid">
+              <div><dt>기간</dt><dd>2024.02–2025.04</dd></div>
+              <div><dt>역할</dt><dd>클라이언트 프로그래머</dd></div>
+              <div><dt>담당</dt><dd>경매 입찰 정보 갱신, 콘텐츠 UI 구현과 운영 데이터 변경 대응</dd></div>
+              <div><dt>기술</dt><dd>Lua · Cocos-2D</dd></div>
+            </dl>
+            <div class="case-links">
+              <a href="https://community.withhive.com/dvc/ko/board/6/265325">광장 동상 경매 공식 공지</a>
+              <a href="https://play.google.com/store/apps/details?id=com.highbrow.games.dv">Google Play 게임 페이지</a>
+            </div>
           </div>
+          <figure class="dvc-figure">
+            <a href="./assets/dragon-village.webp" aria-label="광장 동상 경매 화면 크게 보기">
+              <img src="./assets/dragon-village.webp" alt="드래곤빌리지 컬렉션 광장의 동상 세 자리와 현재 입찰가, 입찰 버튼이 보이는 화면" width="504" height="896" loading="lazy">
+            </a>
+            <figcaption><strong>광장 동상 경매</strong><span>하이브로 공식 공지 · 개발 빌드</span></figcaption>
+          </figure>
         </div>
         <div class="case-stack">
           <article class="case" id="event-minigame" aria-labelledby="event-minigame-title">
@@ -941,7 +966,6 @@ FlushDisconnectedSessions();</code></pre>
     <div class="container footer-inner">
       <p><strong>최수영</strong><span>게임 서버 프로그래머</span></p>
       <nav aria-label="공개 자료">
-        <a href="./assets/portfolio-a4-evidence.pdf" download="최수영_게임서버_웹포트폴리오_A4.pdf">웹 포트폴리오 A4 PDF</a>
         <a href="https://github.com/mekain80">GitHub</a>
         <a href="https://mekain80.tistory.com/">기술 블로그</a>
       </nav>

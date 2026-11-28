@@ -297,6 +297,17 @@ main [id] { scroll-margin-top: 1.4rem; }
   align-content: start;
 }
 
+.project-compact .project-entry-photo {
+  grid-template-columns: clamp(3.25rem, 6vw, 4.6rem) minmax(0, 1fr);
+  align-items: start;
+  gap: .6rem;
+}
+
+.project-entry-photo .project-thumb {
+  aspect-ratio: 1;
+  object-position: center 26%;
+}
+
 .project-entry:hover {
   border-color: var(--blue);
   background: var(--tint);
@@ -392,7 +403,7 @@ main [id] { scroll-margin-top: 1.4rem; }
 .button.secondary { background: var(--canvas); }
 .button.secondary:hover { background: var(--tint); }
 
-.hero-figure, .cpp-figure {
+.hero-figure, .cpp-figure, .dvc-figure {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -400,14 +411,14 @@ main [id] { scroll-margin-top: 1.4rem; }
   background: var(--surface);
 }
 
-.hero-figure img, .cpp-figure img {
+.hero-figure img, .cpp-figure img, .dvc-figure img {
   width: 100%;
   object-fit: contain;
 }
 
 .hero-figure img { aspect-ratio: 16 / 9; }
 
-.hero-figure figcaption, .cpp-figure figcaption {
+.hero-figure figcaption, .cpp-figure figcaption, .dvc-figure figcaption {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -418,7 +429,8 @@ main [id] { scroll-margin-top: 1.4rem; }
   font-size: .88rem;
 }
 
-.hero-figure figcaption strong, .cpp-figure figcaption strong { color: var(--ink); }
+.hero-figure figcaption strong, .cpp-figure figcaption strong,
+.dvc-figure figcaption strong { color: var(--ink); }
 
 .chapter {
   padding-block: clamp(2.45rem, 5.5vw, 4.65rem);
@@ -734,6 +746,38 @@ main [id] { scroll-margin-top: 1.4rem; }
 .project-overview .section-head { gap: .55rem; margin-bottom: 0; }
 .cpp-figure { max-width: 29rem; }
 
+.dvc-figure {
+  width: min(100%, 16rem);
+  justify-self: center;
+}
+
+.dvc-figure > a,
+.architecture-figure > a { display: block; }
+
+.dvc-figure figcaption { gap: .15rem .55rem; }
+.dvc-figure figcaption span { text-align: left; }
+
+.server-architecture { margin-bottom: clamp(1.7rem, 4vw, 3rem); }
+.server-architecture h3 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(.9rem, 3vw, 1.75rem);
+  align-items: center;
+}
+
+.architecture-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.architecture-grid .evidence-list > div {
+  grid-template-columns: minmax(5rem, 21%) minmax(0, 1fr);
+}
+
 .career-overview .scope-grid { max-width: 47rem; }
 
 .project-brief-grid {
@@ -918,7 +962,7 @@ main [id] { scroll-margin-top: 1.4rem; }
 
 @media (max-width: 43rem) {
   .project-overview, .code-grid, .project-brief-grid, .project-index-grid,
-  .supplemental-items { grid-template-columns: minmax(0, 1fr); }
+  .supplemental-items, .architecture-grid { grid-template-columns: minmax(0, 1fr); }
   .project-featured, .project-compact { grid-column: auto; }
   .case-stack { gap: 2rem; }
 }
@@ -940,6 +984,7 @@ main [id] { scroll-margin-top: 1.4rem; }
     grid-template-columns: minmax(0, 1fr);
     padding: .42rem .65rem;
   }
+  .project-compact .project-entry-photo { grid-template-columns: minmax(0, 1fr); }
   .project-thumb, .project-stack { display: none; }
   .project-entry-copy {
     grid-template-columns: minmax(0, 1fr) auto;
